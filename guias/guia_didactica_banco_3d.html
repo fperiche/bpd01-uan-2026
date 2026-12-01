@@ -89,6 +89,24 @@ button.primary{background:var(--accent);color:#1c1406;border-color:var(--accent)
 .card p.role{color:var(--ink)}
 .card p.role b{color:var(--accent);font-weight:600}
 @media (max-width:700px){#tour{top:10px;bottom:auto;left:10px;right:10px;transform:none;width:auto;padding:10px 12px}#tour .chain,#tour .loop{display:none}#tour h3{font-size:18px}#tour .trole{font-size:14px}}
+
+/* ===== Textos en panel lateral derecho: el banco queda libre durante la animación ===== */
+#rpanel{position:fixed;top:16px;right:16px;width:380px;max-height:calc(100% - 32px);overflow:auto;display:flex;flex-direction:column;gap:12px;z-index:2}
+#rpanel #tour{position:static;transform:none;width:auto;left:auto;bottom:auto;pointer-events:auto}
+#rpanel #tour .chain{margin-bottom:8px}
+#rpanel #tour h3{font-size:22px}
+#rpanel #tour .trole{font-size:15px;margin-top:6px}
+#rpanel #card{background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:10px;padding:14px 16px;backdrop-filter:blur(6px)}
+#rpanel #card p{font-size:14px}
+@media (min-width:701px){
+  #scene{left:362px;right:auto;width:calc(100% - 774px)}
+  #labels{left:362px;right:412px}
+  #camBox{right:auto;left:378px}
+}
+@media (max-width:700px){
+  #rpanel{display:contents}
+  #rpanel #tour{position:fixed;top:10px;bottom:auto;left:10px;right:10px;width:auto;pointer-events:none}
+}
 </style>
 </head>
 <body>
@@ -136,7 +154,7 @@ button.primary{background:var(--accent);color:#1c1406;border-color:var(--accent)
 </aside>
 <div id="camBox"><canvas id="camCanvas" width="320" height="240"></canvas><div id="gMode">Sin manos</div></div>
 <div id="gCursor"></div>
-<div id="tour" aria-live="polite"></div>
+<div id="rpanel"><div id="tour" aria-live="polite"></div></div>
 
 <script>
 /**
@@ -1925,6 +1943,12 @@ applyExplode(0);
 showInfo(parts.find(p=>p.userData.info.id==='plc'));
 requestAnimationFrame(loop);
 })();
+</script>
+<script>
+(function(){const mq=window.matchMedia('(min-width:701px)');const card=document.getElementById('card');const rp=document.getElementById('rpanel');const gest=document.querySelector('.gest');
+function place(){if(mq.matches){rp.appendChild(card)}else{gest.parentNode.insertBefore(card,gest)}
+window.dispatchEvent(new Event('resize'))}
+place();mq.addEventListener('change',place);})();
 </script>
 </body>
 </html>
