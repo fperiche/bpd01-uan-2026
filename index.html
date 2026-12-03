@@ -1692,6 +1692,14 @@
 
 
     /* Propuesta 19 · footer institucional compacto */
+
+    /* Tarjeta QR en el pie */
+    .footer-qr{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+    .footer-qr a.qr-thumb{display:block;background:#fff;border-radius:12px;padding:8px;border-top:4px solid #F2B544}
+    .footer-qr img{display:block;width:132px;height:132px}
+    .footer-grid .footer-col{min-width:0;overflow-wrap:anywhere}
+    .footer-qr small{color:rgba(255,255,255,.7)}
+
     .site-footer {
       background:
         radial-gradient(circle at 88% 18%, rgba(116,184,67,.16), transparent 26%),
@@ -1725,7 +1733,7 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1fr .9fr 1.05fr;
+      grid-template-columns: 1.1fr 1fr .9fr 1.05fr .8fr;
       gap: 26px;
       padding: 28px 0;
       border-top: 1px solid rgba(255,255,255,.14);
@@ -2612,6 +2620,12 @@
           <a href="https://drive.google.com/drive/folders/1xwKo6QumyrQxji0odszsqPLzJw9MTAo7" target="_blank" rel="noopener noreferrer">Evidencias</a>
           <a href="#antecedentes">Antecedentes</a>
           <a href="https://www.youtube.com/watch?v=VK2chqdrgP8&t=6140s" target="_blank" rel="noopener noreferrer">FIMEB-IA-50ANIV</a>
+        </div>
+
+        <div class="footer-col footer-qr">
+          <h3>Código QR</h3>
+          <a class="qr-thumb" href="qr.html" aria-label="Abrir el código QR en pantalla completa"><img src="assets/img/qr_bpd.svg" alt="Código QR del micrositio" loading="lazy"></a>
+          <small>Escanéalo o <a href="qr.html">ábrelo en grande</a> para proyectar o imprimir.</small>
         </div>
 
         <div class="footer-col">
