@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contenido programático y BPD · Autómatas programables para la Industria 4.0</title>
+<meta name="description" content="Relación entre el contenido programático de Autómatas programables para la Industria 4.0 (UAN, Ingeniería Electrónica) y la Buena Práctica Docente con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#061A3A; --blue:#074B8E; --sky:#EAF3FB; --bg:#F4F8FC; --ink:#10233F; --muted:#5A6B82;
+  --green:#0E7C3A; --green-bg:#E7F6EC; --gold:#F2B544; --gold-bg:#FFF4DB; --gold-ink:#7A5200;
+  --line:#D9E4F0; --card:#fff;
+  --l-dev:#0E7C3A; --l-pro:#C98A12; --l-base:#074B8E; --l-none:#8A97A8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(135deg,#061A3A,#0A3F78 70%,#0D5B9A);color:#fff;padding:56px 0 64px;border-bottom:6px solid var(--gold)}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.12;margin:0 0 14px;max-width:880px;letter-spacing:-.01em}
+.lead{font-size:clamp(16px,1.6vw,19px);color:rgba(255,255,255,.88);max-width:820px;margin:0 0 26px}
+.ident{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:8px}
+.ident div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.ident small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.ident b{font-size:15px}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.sub .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.sub a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;color:var(--navy);padding:6px 12px;border-radius:999px}
+nav.sub a:hover{background:var(--sky)}
+section{padding:54px 0 8px}
+.sec-label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin:0 0 6px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 10px;color:var(--navy);letter-spacing:-.01em}
+.intro{color:var(--muted);max-width:820px;margin:0 0 26px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:22px;box-shadow:0 6px 22px rgba(6,26,58,.05)}
+
+/* leyenda */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:24px;font-size:14px}
+.legend b{margin-right:4px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.d-dev{background:var(--l-dev)}.d-pro{background:var(--l-pro)}.d-base{background:var(--l-base)}.d-none{background:var(--l-none)}
+.toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--green);width:18px;height:18px}
+
+/* resumen */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat .n{font-size:38px;font-weight:800;color:var(--blue);line-height:1}
+.stat p{margin:8px 0 0;font-size:15px;color:var(--muted)}
+
+/* unidades */
+.units{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.unit{padding:0;overflow:hidden}
+.unit header{display:flex;gap:12px;align-items:center;padding:16px 20px;background:var(--navy);color:#fff}
+.unit header .num{font-size:28px;font-weight:800;color:var(--gold);line-height:1}
+.unit header h3{margin:0;font-size:17px;line-height:1.25}
+.unit header small{display:block;font-size:12px;color:rgba(255,255,255,.7);font-weight:500;margin-top:2px}
+.unit .body{padding:16px 20px 20px}
+.unit ul{list-style:none;margin:0 0 14px;padding:0}
+.unit li{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:10px;font-size:15px;transition:opacity .2s,background .2s}
+.unit li .dot{margin-top:6px;flex:none}
+.unit li small{display:block;color:var(--muted);font-size:12.5px}
+.in-bpd{background:var(--green-bg);border-left:4px solid var(--green);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.in-bpd b{display:block;color:var(--green);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.unit.prev .in-bpd{background:var(--sky);border-left-color:var(--blue)}
+.unit.prev .in-bpd b{color:var(--blue)}
+.units.focus li.n-none{opacity:.38}
+.units.focus li:not(.n-none){background:#F6FBF8}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:1px;background:var(--sky);color:var(--blue)}
+.tag.g{background:var(--green-bg);color:var(--green)}
+
+/* ciclo */
+.cycle{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:30px;align-items:center}
+.cycle svg{width:100%;height:auto}
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:42px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+.step .b{width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800}
+.step h4{margin:0 0 2px;font-size:15.5px}
+.step p{margin:0;font-size:14.5px;color:var(--muted)}
+.step p b{color:var(--green)}
+
+/* tablas */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:12px 14px;font-size:13px;letter-spacing:.04em}
+.tbl td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:nth-child(even) td{background:#FAFCFE}
+.lv{display:inline-flex;align-items:center;white-space:nowrap;font-weight:700;font-size:12.5px}
+.tbl-scroll{overflow-x:auto}
+.tbl-scroll .tbl{min-width:680px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rae-item{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.rae-item:first-child{border-top:0}
+.rae-item p{margin:0;font-size:14.5px}
+.rae-item .src{color:var(--muted);font-size:12.5px}
+
+.note{background:var(--gold-bg);border-left:5px solid var(--gold);border-radius:12px;padding:14px 18px;margin:22px 0 0;font-size:14.5px;color:#4A3700}
+.cta{margin:50px 0 0;background:linear-gradient(135deg,#061A3A,#0A3F78);color:#fff;border-radius:20px;padding:30px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:6px solid var(--gold)}
+.cta h3{margin:0 0 4px;font-size:22px}.cta p{margin:0;color:rgba(255,255,255,.85)}
+.btn{display:inline-block;background:var(--gold);color:#1c1406;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 20px}
+footer{padding:34px 0 46px;color:var(--muted);font-size:13.5px}
+footer a{color:var(--blue)}
+@media (max-width:860px){.units,.two,.cycle{grid-template-columns:1fr}.toggle{margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{nav.sub,.toggle,.cta .btn{display:none}body{background:#fff}header.hero{padding:28px 0}.card,.unit{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Buena Práctica Docente · UAN 2026</p>
+    <h1>El contenido programático y la BPD: cómo se conectan</h1>
+    <p class="lead">Relación entre el syllabus de <strong>Autómatas programables para la Industria 4.0</strong> y la práctica «Aprendizaje basado en proyectos e IA generativa para diagnosticar, simular y modernizar un banco didáctico electroneumático».</p>
+    <div class="ident">
+      <div><small>Programa</small><b>Ingeniería Electrónica</b></div>
+      <div><small>Asignatura</small><b>Autómatas programables para la Industria 4.0</b></div>
+      <div><small>Créditos</small><b>3 · Modalidad presencial</b></div>
+      <div><small>Syllabus actualizado</small><b>Noviembre de 2020</b></div>
+      <div><small>Periodo de la BPD</small><b>1,5 meses · Unidades 2, 3 y 4</b></div>
+    </div>
+  </div>
+</header>
+
+<nav class="sub" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#resumen">Resumen</a><a href="#unidades">Unidades</a><a href="#ciclo">Modelo pedagógico</a>
+    <a href="#competencias">Competencias</a><a href="#rae">Resultados de aprendizaje</a><a href="#evaluacion">Evaluación</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="resumen">
+  <p class="sec-label">Lectura general</p>
+  <h2>La BPD materializa el syllabus en un caso real</h2>
+  <p class="intro">La asignatura busca que el estudiante programe y aplique controladores lógicos programables en procesos y maquinaria. La BPD tomó un banco electroneumático inactivo como problema auténtico para llevar esos contenidos a la práctica: observar, diagnosticar, simular y proponer.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">3 de 4</div><p>unidades del syllabus se trabajaron durante la BPD (Unidades 2, 3 y 4). La Unidad 1 aporta la base previa.</p></div>
+    <div class="stat"><div class="n">4</div><p>etapas del ciclo de Kolb del modelo pedagógico del programa, recorridas por las 5 fases de la BPD.</p></div>
+    <div class="stat"><div class="n">5</div><p>equipos de estudiantes con rutas técnicas distintas: diagnóstico, simulación, rediseño, seguridad y gemelo digital.</p></div>
+    <div class="stat"><div class="n">4,05</div><p>promedio final de la práctica, sobre una escala de 5,0.</p></div>
+  </div>
+  <div class="note"><strong>Cómo leer esta página.</strong> Cada tema del syllabus se marca según el nivel en que la BPD lo trabajó, para distinguir lo desarrollado de lo propuesto o investigado, y de lo que no se abordó directamente.</div>
+</section>
+
+<section id="unidades">
+  <p class="sec-label">Contenidos del syllabus</p>
+  <h2>Unidad por unidad: qué pide el syllabus y qué hizo la BPD</h2>
+  <p class="intro">Los temas aparecen tal como figuran en el contenido programático. A la derecha de cada marca se indica el nivel de relación con la práctica.</p>
+
+  <div class="legend" aria-label="Leyenda de niveles">
+    <b>Nivel en la BPD:</b>
+    <span><i class="dot d-dev"></i>Desarrollado</span>
+    <span><i class="dot d-pro"></i>Propuesta o investigación</span>
+    <span><i class="dot d-base"></i>Base previa</span>
+    <span><i class="dot d-none"></i>Sin evidencia directa</span>
+    <label class="toggle"><input type="checkbox" id="focus"> Resaltar solo lo relacionado con la BPD</label>
+  </div>
+
+  <div class="units" id="units">
+
+    <article class="card unit prev">
+      <header><span class="num">1</span><div><h3>Lógica cableada</h3><small>Base previa a la BPD</small></div></header>
+      <div class="body">
+        <ul>
+          <li class="n-base"><i class="dot d-base"></i><span>Simbología, esquemas eléctricos y mecánicos según norma<small>Se retoma al interpretar esquemas del banco.</small></span></li>
+          <li class="n-base"><i class="dot d-base"></i><span>Contactores, actuadores y elementos de protección</span></li>
+          <li class="n-none"><i class="dot d-none"></i><span>Temporizadores, contadores y memorización (enclavamiento)</span></li>
+          <li class="n-dev"><i class="dot d-dev"></i><span>Software de dibujo y simulación en lógica cableada (CADe_SIMU)<small>Herramienta reutilizada en la fase de simulación.</small></span></li>
+          <li class="n-none"><i class="dot d-none"></i><span>Arranque de motores (delta-estrella, estrella-delta)</span></li>
+          <li class="n-none"><i class="dot d-none"></i><span>Solución a problemas de aplicación</span></li>
+        </ul>
+        <div class="in-bpd"><b>Relación con la BPD</b>Es el punto de partida: los estudiantes llegan con simbología, actuadores y CADe_SIMU, y lo aplican al circuito electroneumático del banco.</div>
+      </div>
+    </article>
+
+    <article class="card unit">
+      <header><span class="num">2</span><div><h3>Introducción a la automatización industrial</h3><small>Trabajada en la BPD</small></div></header>
+      <div class="body">
+        <ul>
+          <li class="n-dev"><i class="dot d-dev"></i><span>Concepto de automatización<small>Marco de Industria 4.0 y modernización del banco.</small></span></li>
+          <li class="n-dev"><i class="dot d-dev"></i><span>Sistema automático de producción (SAP)<small>El banco se analiza como sistema automatizado real.</small></span></li>
+          <li class="n-dev"><i class="dot d-dev"></i><span>Sistemas de eventos discretos (SED)<small>Secuencias de control, entradas y salidas.</small></span></li>
+          <li class="n-dev"><i class="dot d-dev"></i><span>Concepto de automatismo</span></li>
+          <li class="n-dev"><i class="dot d-dev"></i><span>Controlador lógico programable (PLC)<small>Identificación del PLC, sensores y actuadores del banco.</small></span></li>
+          <li class="n-none"><i class="dot d-none"></i><span>Generalización del estándar internacional IEC 61131-3</span></li>
+        </ul>
+        <div class="in-bpd"><b>Relación con la BPD</b>Es el núcleo de las fases de observación e interpretación: reconocer componentes, relacionar entradas y salidas y formular hipótesis funcionales sobre el equipo.</div>
+      </div>
+    </article>
+
+    <article class="card unit">
+      <header><span class="num">3</span><div><h3>Diseño y programación en PLC</h3><small>Trabajada en la BPD</small></div></header>
+      <div class="body">
+        <ul>
+          <li class="n-dev"><i class="dot d-dev"></i><span>Diagrama de contactos (LD · Ladder)<small>Lógica Ladder en simulación y reconstrucción del proceso.</small></span></li>
+          <li class="n-none"><i class="dot d-none"></i><span>Diagrama de bloques de funciones (FBD)</span></li>
+          <li class="n-none"><i class="dot d-none"></i><span>Texto estructurado (ST)</span></li>
+          <li class="n-none"><i class="dot d-none"></i><span>Manejo de señales análogas y escalización</span></li>
+          <li class="n-none"><i class="dot d-none"></i><span>Uso de bloques matemáticos</span></li>
+          <li class="n-none"><i class="dot d-none"></i><span>Programación estructurada</span></li>
+          <li class="n-dev"><i class="dot d-dev"></i><span>Ejemplos de diseño<small>Cinco proyectos de diseño, simulación y rediseño.</small></span></li>
+        </ul>
+        <div class="in-bpd"><b>Relación con la BPD</b>Los equipos aplicaron lógica Ladder y diseño secuencial al banco, con simulación y depuración lógica antes de cualquier intervención física.</div>
+      </div>
+    </article>
+
+    <article class="card unit">
+      <header><span class="num">4</span><div><h3>Sistema SCADA</h3><small>Abordada como propuesta</small></div></header>
+      <div class="body">
+        <ul>
+          <li class="n-pro"><i class="dot d-pro"></i><span>Diseño de interfaz humano-máquina (HMI)<small>Propuesta de modernización del banco con HMI.</small></span></li>
+          <li class="n-pro"><i class="dot d-pro"></i><span>Redes de comunicación: Profibus, Ethernet, RS-485<small>Conectividad e IoT investigadas (incluye MQTT).</small></span></li>
+          <li class="n-none"><i class="dot d-none"></i><span>Configuración e interconexión con un PLC</span></li>
+          <li class="n-pro"><i class="dot d-pro"></i><span>Diseños de planta<small>Rediseño del banco y gemelo digital.</small></span></li>
+          <li class="n-pro"><i class="dot d-pro"></i><span>Aplicaciones<small>IoT, gemelo digital y monitoreo en la nube.</small></span></li>
+        </ul>
+        <div class="in-bpd"><b>Relación con la BPD</b>Dos equipos proyectaron el banco hacia HMI, SCADA, IoT y monitoreo en la nube. Se presentó como propuesta y simulación, no como implementación física.</div>
+      </div>
+    </article>
+
+  </div>
+  <div class="note"><strong>Dos observaciones sobre el syllabus.</strong> En la tabla de objetivos, la Unidad 4 se titula «Lenguajes textuales», mientras que en los contenidos aparece como «Sistema SCADA». Aquí se usa el título de los contenidos. Además, el syllabus escribe «RS484»; se interpretó como RS-485.</div>
+</section>
+
+<section id="ciclo">
+  <p class="sec-label">Modelo pedagógico</p>
+  <h2>El ciclo de Kolb del programa, recorrido por las cinco fases</h2>
+  <p class="intro">El syllabus declara un modelo basado en CDIO y en el aprendizaje experiencial de Kolb, con cuatro etapas. Las cinco fases de la BPD recorren esas etapas y agregan una fase final de comunicación. Las fases 2 y 3 de la BPD se corresponden con las etapas 3 y 2 de Kolb, respectivamente.</p>
+  <div class="cycle">
+    <svg viewBox="0 0 560 440" role="img" aria-label="Ciclo de Kolb con las cuatro etapas y las fases de la BPD">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C98A12"/></marker></defs>
+      <circle cx="280" cy="220" r="118" fill="none" stroke="#D9E4F0" stroke-width="2" stroke-dasharray="4 6"/>
+      <path d="M322 108 A118 118 0 0 1 392 178" fill="none" stroke="#C98A12" stroke-width="3" marker-end="url(#ar)"/>
+      <path d="M392 262 A118 118 0 0 1 322 332" fill="none" stroke="#C98A12" stroke-width="3" marker-end="url(#ar)"/>
+      <path d="M238 332 A118 118 0 0 1 168 262" fill="none" stroke="#C98A12" stroke-width="3" marker-end="url(#ar)"/>
+      <path d="M168 178 A118 118 0 0 1 238 108" fill="none" stroke="#C98A12" stroke-width="3" marker-end="url(#ar)"/>
+      <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+        <rect x="170" y="22" width="220" height="64" rx="14" fill="#061A3A"/><text x="280" y="48" fill="#F2B544" font-size="12" font-weight="700">1 · EXPERIENCIA CONCRETA</text><text x="280" y="70" fill="#fff" font-size="13">Fase 1 · Observación</text>
+        <rect x="380" y="188" width="170" height="64" rx="14" fill="#074B8E"/><text x="465" y="210" fill="#F2B544" font-size="12" font-weight="700">2 · OBSERVACIÓN</text><text x="465" y="226" fill="#F2B544" font-size="12" font-weight="700">REFLEXIVA</text><text x="465" y="244" fill="#fff" font-size="12.5">Fase 3 · Interpretación</text>
+        <rect x="170" y="354" width="220" height="64" rx="14" fill="#061A3A"/><text x="280" y="374" fill="#F2B544" font-size="12" font-weight="700">3 · CONCEPTUALIZACIÓN</text><text x="280" y="390" fill="#F2B544" font-size="12" font-weight="700">ABSTRACTA</text><text x="280" y="408" fill="#fff" font-size="13">Fase 2 · Investigación</text>
+        <rect x="10" y="188" width="170" height="64" rx="14" fill="#074B8E"/><text x="95" y="210" fill="#F2B544" font-size="12" font-weight="700">4 · EXPERIMENTACIÓN</text><text x="95" y="226" fill="#F2B544" font-size="12" font-weight="700">ACTIVA</text><text x="95" y="244" fill="#fff" font-size="12.5">Fase 4 · Simulación</text>
+        <text x="280" y="212" fill="#061A3A" font-size="15" font-weight="800">Aprendizaje</text><text x="280" y="232" fill="#061A3A" font-size="15" font-weight="800">experiencial</text><text x="280" y="254" fill="#5A6B82" font-size="12">Fase 5 · Comunicación</text><text x="280" y="270" fill="#5A6B82" font-size="12">cierra y reinicia el ciclo</text>
+      </g>
+    </svg>
+    <div class="steps">
+      <div class="step"><div class="b">1</div><div><h4>Experiencia concreta → Fase 1 · Observación</h4><p>Análisis del banco real y del despiece para reconocer componentes. <b>Syllabus: Unidad 2.</b></p></div></div>
+      <div class="step"><div class="b">2</div><div><h4>Observación reflexiva → Fase 3 · Interpretación</h4><p>Entradas, salidas, secuencias, fallas probables, riesgos e hipótesis funcionales. <b>Syllabus: Unidad 2.</b></p></div></div>
+      <div class="step"><div class="b">3</div><div><h4>Conceptualización abstracta → Fase 2 · Investigación</h4><p>Consulta de referentes sobre PLC, neumática, sensores, seguridad, HMI, SCADA y MQTT. <b>Syllabus: Unidades 2 y 4.</b></p></div></div>
+      <div class="step"><div class="b">4</div><div><h4>Experimentación activa → Fase 4 · Simulación</h4><p>CADe_SIMU, lógica Ladder, circuitos electroneumáticos, IoT o gemelo digital. <b>Syllabus: Unidades 1 y 3.</b></p></div></div>
+      <div class="step"><div class="b">5</div><div><h4>Fase 5 · Comunicación técnica</h4><p>Informe, video, presentación, rúbrica y retroalimentación; reinicia el ciclo con nuevas preguntas. <b>Syllabus: competencia de escritura en lengua materna.</b></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="competencias">
+  <p class="sec-label">Competencias institucionales</p>
+  <h2>Qué competencias del syllabus se ejercitan en la práctica</h2>
+  <p class="intro">Indicadores tomados del contenido programático y evidencia correspondiente en la BPD.</p>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <thead><tr><th>Competencia</th><th>Indicador del syllabus</th><th>Cómo aparece en la BPD</th><th>Nivel</th></tr></thead>
+    <tbody>
+      <tr><td><b>Pensamiento crítico</b></td><td>Interpreta con precisión los fundamentos de sistemas de control lógico, lenguajes de programación y PLC.</td><td>Diagnóstico del banco, hipótesis funcionales y validación de lo que propone la IA con evidencia física, manuales y simulaciones.</td><td><span class="lv"><i class="dot d-dev"></i>Desarrollado</span></td></tr>
+      <tr><td><b>Escritura en lengua materna</b></td><td>Elabora informes de laboratorio con sus partes reconocibles.</td><td>Informes técnicos de cada equipo, evaluados con rúbrica.</td><td><span class="lv"><i class="dot d-dev"></i>Desarrollado</span></td></tr>
+      <tr><td><b>Competencia investigativa</b></td><td>Busca y analiza información de fuentes diversas sobre lenguajes de programación y PLC.</td><td>Fase de investigación: referentes sobre PLC, neumática, sensores, seguridad, HMI, SCADA y MQTT.</td><td><span class="lv"><i class="dot d-dev"></i>Desarrollado</span></td></tr>
+      <tr><td><b>Ciencia, tecnología y manejo de la información</b></td><td>Utiliza software para simular sistemas automatizados y PLC.</td><td>Simulación en CADe_SIMU y uso supervisado de IA generativa para visualización y sistematización.</td><td><span class="lv"><i class="dot d-dev"></i>Desarrollado</span></td></tr>
+      <tr><td><b>Competencia ciudadana</b></td><td>Trabaja en equipo y se comunica asertivamente.</td><td>Trabajo colaborativo en cinco equipos y sustentación de resultados.</td><td><span class="lv"><i class="dot d-dev"></i>Desarrollado</span></td></tr>
+      <tr><td><b>Pensamiento matemático</b></td><td>Interpreta gráficos de secuencias y lenguajes de programación.</td><td>Análisis de secuencias de control y lógica Ladder.</td><td><span class="lv"><i class="dot d-dev"></i>Desarrollado</span></td></tr>
+      <tr><td><b>Comunicación en inglés</b></td><td>Comprende y usa términos en inglés de lenguajes y elementos del PLC.</td><td>Consulta de documentación técnica de referencia (por ejemplo, Festo Didactic). No se evaluó de forma específica.</td><td><span class="lv"><i class="dot d-none"></i>Sin evidencia directa</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="rae">
+  <p class="sec-label">Resultados de aprendizaje</p>
+  <h2>Con qué resultados del programa se alinea la práctica</h2>
+  <p class="intro">El syllabus enlaza cada competencia del programa con resultados de aprendizaje. Estos son los que la BPD respalda con evidencia.</p>
+  <div class="two">
+    <div class="card">
+      <h3 style="margin-top:0">Resultados de aprendizaje del programa</h3>
+      <div class="rae-item"><span class="dot d-dev" style="margin-top:7px"></span><div><p><b>1.3.4 Desarrollar sistemas de automatización y control</b> que brinden soluciones tecnológicas de ingeniería.</p><p class="src">BPD: propuestas de rediseño, simulación y modernización del banco.</p></div></div>
+      <div class="rae-item"><span class="dot d-dev" style="margin-top:7px"></span><div><p><b>2.1.1 Identificar problemas propios de la ingeniería.</b></p><p class="src">BPD: el banco inactivo se plantea como problema real de ingeniería.</p></div></div>
+      <div class="rae-item"><span class="dot d-dev" style="margin-top:7px"></span><div><p><b>2.1.5 Entregar soluciones a problemas propios de la ingeniería.</b></p><p class="src">BPD: cinco propuestas técnicas entregadas con informe y video.</p></div></div>
+      <div class="rae-item"><span class="dot d-dev" style="margin-top:7px"></span><div><p><b>Analizar la interacción de componentes y elementos de un sistema.</b></p><p class="src">BPD: mapa funcional, entradas y salidas, sensores y actuadores.</p></div></div>
+      <div class="rae-item"><span class="dot d-dev" style="margin-top:7px"></span><div><p><b>Reconocer la evolución y mejoramiento de los sistemas electrónicos, garantizando operaciones seguras y sostenibles.</b></p><p class="src">BPD: modernización hacia Industria 4.0 y seguridad fail-safe.</p></div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Resultados propios de las prácticas de laboratorio</h3>
+      <div class="rae-item"><span class="dot d-dev" style="margin-top:7px"></span><div><p><b>Establecer instrumentos, técnicas y tecnologías</b> para automatizar y controlar procesos industriales.</p><p class="src">BPD: selección de sensores, actuadores, PLC, HMI y conectividad en las propuestas.</p></div></div>
+      <div class="rae-item"><span class="dot d-dev" style="margin-top:7px"></span><div><p><b>Diseñar sistemas básicos</b> de automatización y control industrial.</p><p class="src">BPD: diseño de lógica de control y rediseño del banco.</p></div></div>
+      <div class="rae-item"><span class="dot d-pro" style="margin-top:7px"></span><div><p><b>Implementar sistemas</b> de automatización y control de procesos industriales.</p><p class="src">BPD: implementación en simulación (CADe_SIMU y gemelo digital). No hubo intervención física sobre el banco.</p></div></div>
+      <div class="note" style="margin-top:14px">El micrositio reporta que la experiencia mejoró la interpretación de sistemas reales y la comunicación de soluciones basadas en evidencia. <a href="../index.html#impacto">Ver impacto en RAE</a>.</div>
+    </div>
+  </div>
+</section>
+
+<section id="evaluacion">
+  <p class="sec-label">Evaluación</p>
+  <h2>Cómo evalúa el syllabus y qué evidencia aporta la BPD</h2>
+  <p class="intro">El syllabus distribuye la nota en cuatro momentos, con heteroevaluación, coevaluación y autoevaluación. Los productos de la BPD sirven como evidencia de esos mismos conocimientos. La relación es temática; no indica en qué corte se calificó cada actividad.</p>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <thead><tr><th>Momento</th><th>Peso</th><th>Qué se evalúa (syllabus)</th><th>Evidencia relacionada en la BPD</th></tr></thead>
+    <tbody>
+      <tr><td><b>Primer corte</b></td><td>20 %</td><td>Ventajas de la lógica programada frente a la cableada; estrategia de control.</td><td>Actividad 01 · Teóricos: observación, investigación y diagnóstico.</td></tr>
+      <tr><td><b>Segundo corte</b></td><td>20 %</td><td>Tipos y partes del PLC; conexión de mandos y sensores; factibilidad de implementar un PLC.</td><td>Identificación del PLC, sensores y actuadores del banco.</td></tr>
+      <tr><td><b>Tercer corte</b></td><td>30 %</td><td>Operandos de Ladder y Grafcet; programas sencillos en Ladder; control secuencial.</td><td>Actividad 02 · Proyectos: lógica Ladder, simulación y rediseño.</td></tr>
+      <tr><td><b>Examen final</b></td><td>30 %</td><td>Lenguaje List y texto estructurado; migración entre lenguajes.</td><td>Sin evidencia directa en la BPD. Actividad 03 · Videos: sustentación audiovisual de los equipos.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="color:var(--muted);font-size:14px;margin:12px 0 0">Resultados de la BPD: ACT-1 = 4,27 · ACT-2 = 4,33 · ACT-3 = 3,51 · Final = 4,05 (escala de 5,0).</p>
+
+  <div class="cta">
+    <div><h3>Revisa la práctica completa</h3><p>Evidencias, animaciones del banco y guías interactivas en el micrositio de la BPD.</p></div>
+    <a class="btn" href="../index.html">Volver al micrositio</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Fuente:</strong> Contenido programático «Autómatas programables para la industria 4.0», Programa de Ingeniería Electrónica, Universidad Antonio Nariño (actualización noviembre de 2020; elaborado por Javier Castaño; aprobado por el Decano Andrés Guillermo Molano J.). La columna «BPD» resume lo documentado en el micrositio.</p>
+    <p>Francisco M. Fernández Periche, PhD · Ingeniería Electrónica · FIMEB · Sede Neiva · VI Concurso Nacional de Buenas Prácticas Docentes UAN 2026.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cb=document.getElementById('focus'),u=document.getElementById('units');
+  if(cb&&u)cb.addEventListener('change',function(){u.classList.toggle('focus',cb.checked)});
+})();
+</script>
+</body>
+</html>
