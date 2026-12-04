@@ -1668,6 +1668,20 @@
 
 
     .condicion-banco{margin:14px 0 0;padding:12px 16px;border-left:4px solid #F2B544;background:#FFF4DB;border-radius:10px;font-size:.95rem;color:#4A3700}
+
+    /* Condiciones mínimas y balance */
+    .condiciones-min{margin-top:26px}
+    .condiciones-min .card-label{margin-bottom:10px;color:#F2B544}
+    .balance-bpd{margin-top:34px}
+    .balance-bpd > h3{font-size:1.5rem;margin:6px 0 16px;color:var(--navy,#061A3A)}
+    .balance-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .balance-card{background:#fff;border:1px solid #D9E4F0;border-radius:16px;padding:20px 22px;border-top:4px solid #0E7C3A}
+    .balance-card.mejoras{border-top-color:#F2B544}
+    .balance-card h4{margin:0 0 10px;font-size:1.05rem;color:#061A3A}
+    .balance-card ul{margin:0;padding-left:18px;color:#3F5068;font-size:.95rem}
+    .balance-card li{margin:6px 0}
+    .balance-next{margin:16px 0 0;font-size:.95rem;color:#5A6B82}
+    @media (max-width:720px){.balance-grid{grid-template-columns:1fr}}
     /* Aporte de la IA a los estudiantes */
     .ia-aporte{margin-top:34px}
     .ia-aporte > h3{font-size:1.5rem;margin:6px 0 8px;color:var(--navy,#061A3A)}
@@ -2129,7 +2143,7 @@
           <p>La situación retadora se originó en la asignatura Autómatas Programables para la Industria 4.0, al identificar un banco didáctico electroneumático fuera de servicio y sin aprovechamiento académico.</p>
           <p>El reto no consistió únicamente en imaginar cómo recuperar un equipo. La práctica buscó que los estudiantes observaran, infirieran, diagnosticaran, investigaran, modelaran, simularan y comunicaran soluciones técnicas relacionadas con sensores, actuadores, PLC, neumática, seguridad, lógica de control y modernización industrial.</p>
           <blockquote>El equipo fuera de servicio no fue tratado como una limitación, sino como el punto de partida para una experiencia de aprendizaje auténtica, verificable y replicable.</blockquote>
-          <p class="condicion-banco"><strong>Condición del banco.</strong> El banco no cuenta con una fuente de aire comprimido, por lo que no pudo operarse con presión neumática. Por esa razón el trabajo se basó en la observación del equipo real, el despiece y la simulación (CADe_SIMU), sin intervención física ni pruebas de funcionamiento sobre el banco.</p>
+          <p class="condicion-banco"><strong>Condición del banco y decisión didáctica.</strong> El banco no cuenta con una fuente de aire comprimido, por lo que no podía operar con presión neumática. Esa condición definió el diseño de la práctica: el trabajo se basó en la observación del equipo real, el despiece y la simulación (CADe_SIMU), sin intervención física ni pruebas de funcionamiento sobre el banco.</p>
         </div>
         
         <article class="image-card banco-real-card">
@@ -2217,7 +2231,7 @@
         <article><span>Fase 1</span><h3>Observación</h3><p>Análisis del banco real y del despiece visual para reconocer componentes.</p></article>
         <article><span>Fase 2</span><h3>Investigación</h3><p>Consulta de referentes sobre PLC, neumática, sensores, seguridad, HMI, SCADA y MQTT.</p></article>
         <article><span>Fase 3</span><h3>Interpretación</h3><p>Entradas, salidas, secuencias, fallas probables, riesgos e hipótesis funcionales.</p></article>
-        <article><span>Fase 4</span><h3>Simulación</h3><p>CADe_SIMU, lógica Ladder, circuitos electroneumáticos, IoT o gemelo digital.</p></article>
+        <article><span>Fase 4</span><h3>Simulación</h3><p>CADe_SIMU, lógica Ladder, circuitos electroneumáticos, IoT o gemelo digital. Al no poder operar el banco sin aire comprimido, la simulación sustituyó la prueba neumática real.</p></article>
         <article><span>Fase 5</span><h3>Comunicación</h3><p>Informe técnico, video, presentación, rúbrica y retroalimentación docente.</p></article>
       </div>
     
@@ -2535,6 +2549,33 @@
         </div>
         <p class="ia-aporte-note"><strong>Alcance.</strong> Corresponde al uso observado durante la práctica. No se atribuye a la IA un efecto medido sobre las calificaciones. Más sobre el uso ético y supervisado en <a href="#ia-etica">IA, innovación y ética</a>.</p>
       </div>
+      <div class="container balance-bpd">
+        <span class="section-kicker">Balance de la práctica</span>
+        <h3>Logros y aspectos por mejorar</h3>
+        <div class="balance-grid">
+          <article class="balance-card logros">
+            <h4>Logros</h4>
+            <ul>
+              <li>Un banco inactivo se convirtió en caso real de estudio, sin repararlo.</li>
+              <li>Cinco equipos entregaron informe, simulación o modelado y video.</li>
+              <li>Promedio final de 4,05, con ACT-1 en 4,27 y ACT-2 en 4,33.</li>
+              <li>Propuestas diversas: diagnóstico, simulación, seguridad, IoT, gemelo digital y diseño de prácticas.</li>
+              <li>Uso de IA con validación técnica: se exigió justificar con observación, simulación y manuales.</li>
+            </ul>
+          </article>
+          <article class="balance-card mejoras">
+            <h4>Aspectos por mejorar</h4>
+            <ul>
+              <li>ACT-3 bajó a 3,51: videos poco demostrativos y justificación técnica con poca profundidad.</li>
+              <li>Evidencia de simulación y conexión con Industria 4.0 más claras en algunos equipos.</li>
+              <li>Sin pruebas físicas: el banco no tiene fuente de aire comprimido.</li>
+              <li>Sin medición previa y posterior ni encuesta de percepción sobre el uso de IA.</li>
+              <li>Primera implementación evaluada, con 11 estudiantes.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="balance-next"><strong>Ruta de mejora.</strong> Incorporar una medición inicial y una encuesta de percepción, pedir videos con evidencia de simulación y, cuando sea posible, validar físicamente con una fuente de aire.</p>
+      </div>
       <div class="container evidence-strip">
         <div class="evidence-strip-copy">
           <strong>Evidencia del impacto formativo</strong>
@@ -2559,6 +2600,16 @@
         <article class="mini-card dark"><h3>Es adaptable</h3><p>Puede replicarse en otras asignaturas, laboratorios, sedes o programas.</p></article>
         <article class="mini-card dark"><h3>Produce evidencias</h3><p>Genera informes, simulaciones, videos, rúbricas, observaciones y resultados.</p></article>
         <article class="mini-card dark"><h3>Fortalece innovación</h3><p>Integra IA, ABP, simulación, pensamiento crítico y comunicación técnica.</p></article>
+      </div>
+
+      <div class="container condiciones-min">
+        <p class="card-label">Condiciones mínimas para replicar</p>
+        <div class="card-grid four">
+          <article class="mini-card dark"><h3>Un equipo, aunque no funcione</h3><p>No requiere banco operativo ni fuente de aire comprimido: la práctica se apoya en observación y simulación.</p></article>
+          <article class="mini-card dark"><h3>Registro visual del equipo</h3><p>Fotografía real y ficha técnica o despiece con identificación de componentes.</p></article>
+          <article class="mini-card dark"><h3>Software de simulación</h3><p>CADe_SIMU u otro simulador electroneumático o de lógica Ladder.</p></article>
+          <article class="mini-card dark"><h3>Guía y rúbrica</h3><p>Guía de actividad, líneas de trabajo, rúbrica e IA con supervisión docente.</p></article>
+        </div>
       </div>
 
       <div class="container subject-tags">
